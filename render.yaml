@@ -1,0 +1,38 @@
+
+databases:
+  - name: ofds-postgres
+    databaseName: ofds_db
+    user: ofds_user
+    plan: free
+    region: singapore
+
+services:
+  - type: web
+    name: ofds-backend
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /api/restaurants
+    envVars:
+      - key: DB_HOST
+        fromDatabase:
+          name: ofds-postgres
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: ofds-postgres
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: ofds-postgres
+          property: database
+      - key: DB_USERNAME
+        fromDatabase:
+          name: ofds-postgres
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: ofds-postgres
+          property: password
+      - key: JWT_SECRET
+        generateValue: true
