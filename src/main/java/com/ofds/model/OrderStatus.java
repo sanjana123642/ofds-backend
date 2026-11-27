@@ -1,0 +1,2 @@
+package com.ofds.model;
+public enum OrderStatus { PLACED, ACCEPTED, PREPARING, PICKED_UP, OUT_FOR_DELIVERY, DELIVERED, CANCELLED, REJECTED }
